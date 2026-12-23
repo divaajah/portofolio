@@ -69,4 +69,4 @@ Karena proyek ini murni frontend statis tanpa backend:
 - **Email**: [divamaulana153@gmail.com](mailto:divamaulana153@gmail.com)
 - **WhatsApp**: [+62 895-2298-5578](https://wa.me/6289522985578)
 - **LinkedIn**: [linkedin.com/in/divamaulanailham](https://linkedin.com/in/divamaulanailham)
-- **GitHub**: [github.com/divamaulana](https://github.com/divamaulana)
+- **GitHub**: [github.com/divaajah](https://github.com/divaajah)

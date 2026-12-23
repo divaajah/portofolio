@@ -15,7 +15,7 @@ export const personalData = {
   email: "divamaulana153@gmail.com",
   phone: "+62 895-2298-5578",
   whatsappUrl: "https://wa.me/6289522985578",
-  githubUrl: "https://github.com/divamaulana",
+  githubUrl: "https://github.com/divaajah",
   githubUsername: "divamaulana",
   linkedinUrl: "https://linkedin.com/in/divamaulanailham",
   resumeUrl: "/CV - Diva Maulana Ilham.pdf", // Ganti dengan file CV PDF di folder /public
@@ -270,7 +270,7 @@ export const projectsList = [
     client: "Waroeng Ikan Bakar Udin Dolar",
     image: "/project-restoran.svg",
     liveDemoUrl: "https://demo-restoran.divamaulana.dev",
-    githubUrl: "https://github.com/divamaulana/restoran-apriori-system",
+    githubUrl: "https://github.com/divaajah/restoran-apriori-system",
     figmaUrl: null,
     tags: ["Fullstack", "RAD", "UML", "Apriori", "MySQL", "Laravel", "Tailwind CSS"],
     summary:
@@ -307,7 +307,7 @@ export const projectsList = [
     client: "TK Islam Cipta Bakti",
     image: "/project-sekolah.svg",
     liveDemoUrl: "https://demo-tkciptabakti.divamaulana.dev",
-    githubUrl: "https://github.com/divamaulana/sim-tk-ciptabakti",
+    githubUrl: "https://github.com/divaajah/sim-tk-ciptabakti",
     figmaUrl: null,
     tags: ["Fullstack", "PHP Native", "JavaScript", "Tailwind CSS", "MySQL", "Figma"],
     summary:
@@ -342,7 +342,7 @@ export const projectsList = [
     client: "Proyek Independen",
     image: "/project-parfum.svg",
     liveDemoUrl: "https://demo-parfum.divamaulana.dev",
-    githubUrl: "https://github.com/divamaulana/laravel-parfum-ecommerce",
+    githubUrl: "https://github.com/divaajah/laravel-parfum-ecommerce",
     figmaUrl: null,
     tags: ["Fullstack", "Laravel", "Midtrans", "Tailwind CSS", "MySQL", "REST API"],
     summary:
@@ -377,7 +377,7 @@ export const projectsList = [
     client: "Proyek Akademik & Kesehatan",
     image: "/project-tbc.svg",
     liveDemoUrl: "https://demo-tbc-expert.divamaulana.dev",
-    githubUrl: "https://github.com/divamaulana/sistem-pakar-tbc-cf",
+    githubUrl: "https://github.com/divaajah/sistem-pakar-tbc-cf",
     figmaUrl: null,
     tags: ["Fullstack", "Sistem Pakar", "Certainty Factor", "PHP", "Laravel", "MySQL"],
     summary:
