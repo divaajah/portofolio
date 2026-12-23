@@ -9,6 +9,33 @@ import BackToTop from './components/BackToTop';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#07090e' : '#f1f5f9');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Smooth scroll handler with offset for fixed navbar
   const scrollToSection = (sectionId) => {
@@ -50,12 +77,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen text-neutral-100 flex flex-col font-sans selection:bg-blue-600/30 selection:text-blue-200 overflow-x-hidden">
+    <div className="relative min-h-screen text-slate-900 dark:text-neutral-100 flex flex-col font-sans selection:bg-blue-600/20 dark:selection:bg-blue-600/30 selection:text-blue-900 dark:selection:text-blue-200 overflow-x-hidden transition-colors duration-300">
 
       {/* Fixed Sticky Navbar */}
       <Navbar
         activeSection={activeSection}
         scrollToSection={scrollToSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main Content Sections */}

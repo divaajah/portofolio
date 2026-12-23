@@ -49,18 +49,18 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col glass-modal rounded-2xl overflow-hidden z-10 modal-dialog-enter">
         
         {/* Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-          <span className="text-xs font-medium text-neutral-300">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-900/10 dark:border-white/10">
+          <span className="text-xs font-medium text-slate-700 dark:text-neutral-300">
             Detail Proyek
           </span>
 
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] text-blue-400 px-2 py-0.5 rounded bg-blue-950 border border-blue-800">
+            <span className="font-mono text-[10px] text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded bg-blue-500/10 dark:bg-blue-950 border border-blue-500/30 dark:border-blue-800">
               {project.category}
             </span>
             <button
               onClick={onClose}
-              className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-900 transition-colors"
+              className="p-1 rounded-md text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-neutral-900 transition-colors"
               aria-label="Tutup modal"
             >
               <X className="w-5 h-5" />
@@ -69,22 +69,22 @@ export default function ProjectModal({ project, isOpen, onClose }) {
         </div>
 
         {/* Content Body */}
-        <div className="overflow-y-auto p-6 space-y-6 text-neutral-200">
+        <div className="overflow-y-auto p-6 space-y-6 text-slate-700 dark:text-neutral-200">
           
           <div className="space-y-1.5">
-            <span className="font-mono text-xs text-red-400 font-medium">
+            <span className="font-mono text-xs text-red-600 dark:text-red-400 font-medium">
               {project.client ? `Klien: ${project.client}` : 'Proyek Mandiri & Riset'} &bull; Tahun {project.year}
             </span>
-            <h3 className="font-heading text-3xl sm:text-4xl text-white tracking-wide">
+            <h3 className="font-heading text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-wide">
               {project.title}
             </h3>
-            <p className="text-neutral-400 text-xs sm:text-sm font-mono">
+            <p className="text-slate-500 dark:text-neutral-400 text-xs sm:text-sm font-mono">
               {project.subtitle}
             </p>
           </div>
 
           {/* Visual Preview */}
-          <div className="rounded-lg overflow-hidden border border-neutral-800 bg-neutral-950 aspect-[16/9]">
+          <div className="rounded-lg overflow-hidden border border-slate-900/10 dark:border-neutral-800 bg-slate-200 dark:bg-neutral-950 aspect-[16/9]">
             <img
               src={project.image}
               alt={project.title}
@@ -111,7 +111,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md font-mono text-xs text-neutral-300 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-mono text-xs text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white glass-btn transition-colors"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
                 <span>Source Code GitHub</span>
@@ -123,9 +123,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 href={project.figmaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md font-mono text-xs text-purple-300 bg-neutral-900 border border-neutral-800 hover:border-purple-600 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-mono text-xs text-purple-700 dark:text-purple-300 glass-btn hover:border-purple-500/50 transition-colors"
               >
-                <FigmaIcon className="w-3.5 h-3.5 text-purple-400" />
+                <FigmaIcon className="w-3.5 h-3.5 text-purple-500 dark:text-purple-400" />
                 <span>Lihat di Figma</span>
               </a>
             )}
@@ -136,22 +136,22 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             
             {/* 1. Problem */}
             <div className="p-4 rounded-xl glass-subtle space-y-1.5">
-              <div className="flex items-center gap-2 text-red-400 text-xs font-semibold">
-                <AlertCircle className="w-4 h-4 text-red-400" />
+              <div className="flex items-center gap-2 text-red-600 dark:text-red-400 text-xs font-semibold">
+                <AlertCircle className="w-4 h-4 text-red-500 dark:text-red-400" />
                 <span>Masalah</span>
               </div>
-              <p className="text-xs text-neutral-300 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
                 {caseStudy?.problem}
               </p>
             </div>
 
             {/* 2. Solution */}
             <div className="p-4 rounded-xl glass-subtle space-y-1.5">
-              <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold">
-                <Cpu className="w-4 h-4 text-blue-400" />
+              <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+                <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>Solusi</span>
               </div>
-              <p className="text-xs text-neutral-300 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
                 {caseStudy?.solution}
               </p>
             </div>
@@ -160,26 +160,26 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
           {/* 3. My Role */}
           <div className="p-4 rounded-xl glass-subtle space-y-1.5">
-            <div className="flex items-center gap-2 text-neutral-200 text-xs font-semibold">
-              <Workflow className="w-4 h-4 text-blue-400" />
+            <div className="flex items-center gap-2 text-slate-900 dark:text-neutral-200 text-xs font-semibold">
+              <Workflow className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Peran Saya</span>
             </div>
-            <p className="text-xs text-neutral-300 leading-relaxed">
+            <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
               {caseStudy?.myRole}
             </p>
           </div>
 
           {/* 4. Tech Stack */}
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-neutral-300 text-xs font-semibold">
-              <FileCode className="w-4 h-4 text-blue-400" />
+            <div className="flex items-center gap-2 text-slate-800 dark:text-neutral-300 text-xs font-semibold">
+              <FileCode className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Tech Stack</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {project.tags.map((tag, tIdx) => (
                 <span
                   key={tIdx}
-                  className="font-mono text-xs px-2.5 py-0.5 rounded-md glass-subtle text-neutral-200"
+                  className="font-mono text-xs px-2.5 py-0.5 rounded-md glass-subtle text-slate-700 dark:text-neutral-200"
                 >
                   {tag}
                 </span>
@@ -190,17 +190,17 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           {/* 5. Key Features */}
           {caseStudy?.keyFeatures && (
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-neutral-300 text-xs font-semibold">
-                <Check className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center gap-2 text-slate-800 dark:text-neutral-300 text-xs font-semibold">
+                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Fitur Utama</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {caseStudy.keyFeatures.map((feat, fIdx) => (
                   <div
                     key={fIdx}
-                    className="flex items-start gap-2 p-2.5 rounded-lg glass-subtle text-xs text-neutral-300"
+                    className="flex items-start gap-2 p-2.5 rounded-lg glass-subtle text-xs text-slate-700 dark:text-neutral-300"
                   >
-                    <span className="text-blue-400">✓</span>
+                    <span className="text-blue-600 dark:text-blue-400">✓</span>
                     <span>{feat}</span>
                   </div>
                 ))}
@@ -210,11 +210,11 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
           {/* 6. Results */}
           <div className="p-4 rounded-xl glass-subtle space-y-1.5">
-            <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold">
-              <TrendingUp className="w-4 h-4 text-blue-400" />
+            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+              <TrendingUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>Hasil</span>
             </div>
-            <p className="text-xs text-neutral-300 leading-relaxed">
+            <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
               {caseStudy?.results}
             </p>
           </div>
@@ -222,13 +222,13 @@ export default function ProjectModal({ project, isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-white/10 bg-white/[0.03] flex items-center justify-between text-xs font-mono">
-          <span className="text-neutral-500">
+        <div className="px-5 py-3 border-t border-slate-900/10 dark:border-white/10 bg-slate-900/[0.02] dark:bg-white/[0.03] flex items-center justify-between text-xs font-mono">
+          <span className="text-slate-500 dark:text-neutral-500">
             Diva Maulana Ilham &bull; Junior Software Engineer
           </span>
           <button
             onClick={onClose}
-            className="px-3 py-1.5 rounded bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800"
+            className="px-3 py-1.5 rounded-md glass-btn text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white"
           >
             Tutup (ESC)
           </button>

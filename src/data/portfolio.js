@@ -10,7 +10,6 @@
 export const personalData = {
   name: "Diva Maulana Ilham",
   shortName: "Diva",
-  initials: "DMI",
   role: "Junior Software Engineer | Web Developer",
   location: "Jakarta, Indonesia",
   email: "divamaulana153@gmail.com",

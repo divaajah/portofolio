@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { personalData } from '../data/portfolio';
 
-export default function Navbar({ activeSection, scrollToSection }) {
+export default function Navbar({
+  activeSection,
+  scrollToSection,
+  theme,
+  onToggleTheme,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -43,28 +48,21 @@ export default function Navbar({ activeSection, scrollToSection }) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'glass-nav py-3'
-          : 'bg-transparent py-5'
+        isScrolled ? 'glass-nav py-3' : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo / Monogram: DMI */}
+        <div className="flex items-center justify-between gap-4">
+
+          {/* Name link (without DMI logo box) */}
           <button
             onClick={() => handleNavClick('hero')}
-            className="flex items-center gap-2.5 text-left group focus:outline-none"
+            className="text-left group focus:outline-none"
             aria-label="Kembali ke atas"
           >
-            <div className="w-8 h-8 rounded-lg glass-btn flex items-center justify-center font-display text-white text-base tracking-wider group-hover:border-blue-400/50 transition-colors">
-              <span>{personalData.initials}</span>
-            </div>
-            <div>
-              <span className="block font-sans text-sm font-semibold text-neutral-100 group-hover:text-white transition-colors">
-                {personalData.name}
-              </span>
-            </div>
+            <span className="block font-sans text-sm font-semibold text-slate-900 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-white transition-colors">
+              {personalData.name}
+            </span>
           </button>
 
           {/* Clean Desktop Navigation Pills */}
@@ -81,7 +79,7 @@ export default function Navbar({ activeSection, scrollToSection }) {
                   className={`relative px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wide transition-all ${
                     isActive
                       ? 'text-white glass-btn-primary font-semibold'
-                      : 'text-neutral-300 hover:text-white hover:bg-white/[0.06]'
+                      : 'text-slate-600 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -91,14 +89,33 @@ export default function Navbar({ activeSection, scrollToSection }) {
             })}
           </nav>
 
-          {/* Mobile Hamburger Button */}
-          <div className="flex md:hidden items-center">
+          {/* Right Controls: Theme Toggle & Mobile Hamburger */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onToggleTheme}
+              className="p-2 rounded-full glass-btn text-slate-700 dark:text-neutral-200 hover:text-blue-600 dark:hover:text-amber-300 transition-colors"
+              aria-label={
+                theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+              }
+              title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-neutral-200 hover:text-white glass-btn"
+              className="md:hidden p-2 rounded-lg text-slate-700 dark:text-neutral-200 hover:text-slate-900 dark:hover:text-white glass-btn"
               aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
 
@@ -116,12 +133,14 @@ export default function Navbar({ activeSection, scrollToSection }) {
                 onClick={() => handleNavClick(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-mono transition-colors ${
                   isActive
-                    ? 'bg-blue-500/20 text-blue-300 font-semibold border border-blue-400/30 shadow-inner'
-                    : 'text-neutral-300 hover:bg-white/[0.06]'
+                    ? 'bg-blue-500/15 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-semibold border border-blue-500/30 dark:border-blue-400/30 shadow-inner'
+                    : 'text-slate-700 dark:text-neutral-300 hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <span>{item.label}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-blue-400"></span>}
+                {isActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 dark:bg-blue-400"></span>
+                )}
               </button>
             );
           })}

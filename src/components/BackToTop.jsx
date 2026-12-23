@@ -16,7 +16,7 @@ export default function BackToTop({ scrollToSection }) {
   return (
     <button
       onClick={() => scrollToSection('hero')}
-      className={`fixed bottom-6 right-6 z-40 p-3 rounded-full glass-btn text-neutral-200 hover:text-white focus:outline-none transition-all duration-300 ${
+      className={`fixed bottom-6 right-6 z-40 p-3 rounded-full glass-btn text-slate-700 dark:text-neutral-200 hover:text-slate-900 dark:hover:text-white focus:outline-none transition-all duration-300 ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'
