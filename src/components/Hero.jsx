@@ -67,11 +67,11 @@ export default function Hero({ scrollToSection }) {
           {/* Right Column: Simple Glossy Profile Photo (5 cols) */}
           <div className="lg:col-span-5 flex justify-center hero-enter-scale delay-2">
             <div className="w-full max-w-sm rounded-2xl p-2 glass-photo overflow-hidden transition-transform duration-300 hover:-translate-y-1">
-              <div className="aspect-[4/5] rounded-xl bg-slate-200/70 dark:bg-neutral-900/60 overflow-hidden">
+              <div className="aspect-[3/4] rounded-xl bg-slate-200/70 dark:bg-neutral-900/60 overflow-hidden">
                 <img
                   src={personalData.profilePhoto}
                   alt={personalData.name}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                   loading="eager"
                 />
               </div>

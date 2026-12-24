@@ -12,8 +12,8 @@ export default function Projects() {
 
   const filterOptions = [
     { label: 'Semua', value: 'Semua' },
-    { label: 'Fullstack', value: 'Fullstack' },
-    { label: 'UI/UX Design', value: 'UI-UX' },
+    { label: 'Magang', value: 'Magang' },
+    { label: 'UI/UX (Figma)', value: 'UI-UX' },
     { label: 'Algoritma', value: 'Algoritma' },
   ];
 
@@ -30,6 +30,40 @@ export default function Projects() {
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setSelectedProject(null);
+  };
+
+  const getCardImageClass = (project) => {
+    if (project.imageFit === 'contain') {
+      return 'w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]';
+    }
+    if (project.imageFit === 'top' || project.imageFit === 'scroll') {
+      return 'w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105';
+    }
+    return 'w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105';
+  };
+
+  const renderProjectPreview = (project) => {
+    if (!project.image) {
+      return (
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-950">
+          <span className="font-heading text-2xl tracking-wide text-slate-700 dark:text-neutral-200">
+            {project.shortTitle || project.title}
+          </span>
+          <span className="font-mono text-[11px] text-slate-500 dark:text-neutral-400 mt-1">
+            Preview belum ditambahkan
+          </span>
+        </div>
+      );
+    }
+
+    return (
+      <img
+        src={project.image}
+        alt={project.title}
+        className={getCardImageClass(project)}
+        loading="lazy"
+      />
+    );
   };
 
   const featuredProject = filteredProjects.find((p) => p.featured);
@@ -51,7 +85,7 @@ export default function Projects() {
               Proyek
             </h2>
             <p className="text-slate-600 dark:text-neutral-400 text-sm max-w-xl">
-              Aplikasi web, implementasi algoritma, dan desain antarmuka Figma.
+              Proyek magang sebagai Software Developer serta desain UI/UX Figma dan konsep tugas kuliah.
             </p>
           </div>
 
@@ -91,7 +125,7 @@ export default function Projects() {
                   
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="px-2.5 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 dark:border-blue-400/25 font-medium">
-                      Skripsi
+                      {featuredProject.category}
                     </span>
                     <span className="text-slate-500 dark:text-neutral-400">
                       {featuredProject.client} &bull; {featuredProject.year}
@@ -105,25 +139,6 @@ export default function Projects() {
                   <p className="text-slate-700 dark:text-neutral-300 text-sm leading-relaxed">
                     {featuredProject.summary}
                   </p>
-
-                  <div className="p-3.5 rounded-xl glass-subtle text-xs font-mono text-slate-700 dark:text-neutral-300 space-y-1">
-                    <p className="text-blue-600 dark:text-blue-400 font-semibold">METODE &amp; ALGORITMA UTAMA:</p>
-                    <p className="text-slate-600 dark:text-neutral-400 text-[11px] leading-relaxed">
-                      Rapid Application Development (RAD), Pemodelan UML, Mining Pola Menu Apriori (Support, Confidence, Lift Ratio), dan Black Box Testing.
-                    </p>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {(featuredProject.tags || []).map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="font-mono text-[11px] px-2.5 py-0.5 rounded-md glass-subtle text-slate-700 dark:text-neutral-200"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
 
                   {/* Actions */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -167,13 +182,13 @@ export default function Projects() {
                   <div 
                     onClick={() => handleOpenModal(featuredProject)}
                     className="cursor-pointer relative rounded-xl overflow-hidden border border-slate-900/10 dark:border-white/10 shadow-[0_16px_38px_-14px_rgba(15,23,42,0.3)] dark:shadow-[0_16px_38px_-14px_rgba(0,0,0,0.85)] bg-slate-200 dark:bg-neutral-900/60 aspect-[16/10] group"
+                    style={
+                      featuredProject.imageFit === 'contain' && featuredProject.imageBg
+                        ? { backgroundColor: featuredProject.imageBg }
+                        : undefined
+                    }
                   >
-                    <img
-                      src={featuredProject.image}
-                      alt={featuredProject.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
-                    />
+                    {renderProjectPreview(featuredProject)}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="px-3 py-1.5 rounded bg-neutral-950 text-white font-mono text-xs font-medium border border-neutral-700 flex items-center gap-1.5">
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -199,13 +214,13 @@ export default function Projects() {
                   <div 
                     onClick={() => handleOpenModal(project)}
                     className="cursor-pointer relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-neutral-900 border-b border-slate-900/10 dark:border-neutral-800 group"
+                    style={
+                      project.imageFit === 'contain' && project.imageBg
+                        ? { backgroundColor: project.imageBg }
+                        : undefined
+                    }
                   >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
-                    />
+                    {renderProjectPreview(project)}
                     <div className="absolute top-2.5 right-2.5 font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-950/90 text-neutral-300 border border-neutral-800">
                       {project.year}
                     </div>
@@ -239,22 +254,6 @@ export default function Projects() {
                     <p className="text-xs text-slate-600 dark:text-neutral-400 line-clamp-3 leading-relaxed">
                       {project.summary}
                     </p>
-
-                    <div className="flex flex-wrap gap-1 pt-1">
-                      {(project.tags || []).slice(0, 3).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="font-mono text-[10px] px-2 py-0.5 rounded-md glass-subtle text-slate-700 dark:text-neutral-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {(project.tags || []).length > 3 && (
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md glass-subtle text-slate-500 dark:text-neutral-400">
-                          +{project.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
                   </div>
                 </div>
 

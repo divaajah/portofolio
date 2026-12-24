@@ -2,12 +2,9 @@ import React, { useEffect } from 'react';
 import { 
   X, 
   ExternalLink, 
-  Check, 
   AlertCircle,
   Cpu,
-  Workflow,
-  TrendingUp,
-  FileCode
+  Workflow
 } from 'lucide-react';
 import { GithubIcon, FigmaIcon } from './BrandIcons';
 
@@ -73,7 +70,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           
           <div className="space-y-1.5">
             <span className="font-mono text-xs text-red-600 dark:text-red-400 font-medium">
-              {project.client ? `Klien: ${project.client}` : 'Proyek Mandiri & Riset'} &bull; Tahun {project.year}
+              {project.client || 'Project Kuliah'} &bull; Tahun {project.year}
             </span>
             <h3 className="font-heading text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-wide">
               {project.title}
@@ -84,13 +81,43 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           </div>
 
           {/* Visual Preview */}
-          <div className="rounded-lg overflow-hidden border border-slate-900/10 dark:border-neutral-800 bg-slate-200 dark:bg-neutral-950 aspect-[16/9]">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
+          {project.image && (
+            project.imageFit === 'scroll' ? (
+              <div className="space-y-1.5">
+                <div className="rounded-lg overflow-y-auto max-h-[60vh] border border-slate-900/10 dark:border-neutral-800 bg-slate-100 dark:bg-neutral-950">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-neutral-400 text-right">
+                  Scroll ke bawah untuk melihat desain lengkap
+                </p>
+              </div>
+            ) : (
+              <div
+                className="rounded-lg overflow-hidden border border-slate-900/10 dark:border-neutral-800 bg-slate-200 dark:bg-neutral-950 aspect-[16/9]"
+                style={
+                  project.imageFit === 'contain' && project.imageBg
+                    ? { backgroundColor: project.imageBg }
+                    : undefined
+                }
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className={
+                    project.imageFit === 'contain'
+                      ? 'w-full h-full object-contain p-3'
+                      : project.imageFit === 'top'
+                        ? 'w-full h-full object-cover object-top'
+                        : 'w-full h-full object-cover object-center'
+                  }
+                />
+              </div>
+            )
+          )}
 
           {/* Action Links */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -166,56 +193,6 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             </div>
             <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
               {caseStudy?.myRole}
-            </p>
-          </div>
-
-          {/* 4. Tech Stack */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-slate-800 dark:text-neutral-300 text-xs font-semibold">
-              <FileCode className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Tech Stack</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag, tIdx) => (
-                <span
-                  key={tIdx}
-                  className="font-mono text-xs px-2.5 py-0.5 rounded-md glass-subtle text-slate-700 dark:text-neutral-200"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* 5. Key Features */}
-          {caseStudy?.keyFeatures && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-slate-800 dark:text-neutral-300 text-xs font-semibold">
-                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Fitur Utama</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {caseStudy.keyFeatures.map((feat, fIdx) => (
-                  <div
-                    key={fIdx}
-                    className="flex items-start gap-2 p-2.5 rounded-lg glass-subtle text-xs text-slate-700 dark:text-neutral-300"
-                  >
-                    <span className="text-blue-600 dark:text-blue-400">✓</span>
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 6. Results */}
-          <div className="p-4 rounded-xl glass-subtle space-y-1.5">
-            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 text-xs font-semibold">
-              <TrendingUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>Hasil</span>
-            </div>
-            <p className="text-xs text-slate-700 dark:text-neutral-300 leading-relaxed">
-              {caseStudy?.results}
             </p>
           </div>
 

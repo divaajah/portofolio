@@ -130,7 +130,7 @@ export default function Profile() {
                 <img
                   src={personalData.profilePhoto}
                   alt={personalData.name}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                   loading="lazy"
                 />
               </div>

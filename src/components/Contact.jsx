@@ -93,7 +93,7 @@ export default function Contact() {
                 <img
                   src={personalData.profilePhoto}
                   alt={personalData.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
 
@@ -211,9 +211,6 @@ export default function Contact() {
               <h3 className="font-heading text-xl text-slate-900 dark:text-white tracking-wide">
                 KIRIM PESAN LANGSUNG
               </h3>
-              <p className="text-xs font-mono text-slate-500 dark:text-neutral-400">
-                Pesan akan dibuka melalui aplikasi email Anda (tanpa backend).
-              </p>
             </div>
 
             {submitted ? (
